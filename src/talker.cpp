@@ -7,8 +7,10 @@ class Talker : public rclcpp::Node
 public:
   Talker() : Node("talker")
   {
+    declare_parameter("freq", 1.0);
+    double freq = get_parameter("freq").as_double();
     publisher_ = create_publisher<std_msgs::msg::String>("chatter", 10);
-    timer_ = create_wall_timer( 1s, std::bind(&Talker::timer_callback, this) );
+    timer_ = create_wall_timer( std::chrono::duration<double>(1.0/freq), std::bind(&Talker::timer_callback, this) );
   }
 
 private:
