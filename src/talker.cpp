@@ -19,7 +19,7 @@ private:
     RCLCPP_INFO(get_logger(), "Publishing: '%s'", message.data.c_str());
     publisher_->publish(message);
   }
-  rclcpp:TimerBase::SharedPtr timer_;
+  rclcpp::TimerBase::SharedPtr timer_;
   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr publisher_;
 };
 
