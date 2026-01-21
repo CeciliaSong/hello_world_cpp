@@ -24,6 +24,10 @@ add_executable(talker src/talker.cpp)
 ament_target_dependencies(talker rclcpp std_msgs)
 install(TARGETS
   talker
+  listener
   DESTINATION lib/${PROJECT_NAME}
 )
+add_executable(listener src/listener.cpp)
+ament_target_dependencies(listener rclcpp std_msgs)
+
 ament_package()
